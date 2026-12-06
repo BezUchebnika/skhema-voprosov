@@ -1,0 +1,324 @@
+<title>Тренажёр по вопросам</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Тренажёр BezUchebnika: как задавать вопросы на английском. 15 ситуаций из поездок.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@700;800;900&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Тема: тёмная по выбору, как «Ловушки с to be». Layout: этажи на всю ширину. Шапка и шпаргалка тёмные, тренажёр на светлом этаже, финал голубой */
+:root{
+  --bg:#111111; --surface:#1A1B1E; --surface-2:#232529; --line:#34373D;
+  --fg:#F2F0EC; --muted:#9A978F; --accent:#85B7EB; --accent-ink:#0D1824;
+  --ok:#9FD3AA; --bad:#EBA79C; --btn-bg:#85B7EB; --btn-fg:#0D1824;
+  --display:'Fira Sans Extra Condensed','Arial Narrow',Arial,sans-serif;
+  --body:'Golos Text',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:#111111}
+.in{max-width:720px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.d{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:1;letter-spacing:.005em}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+.hl{color:var(--accent)}
+button{font:inherit}
+
+.floor{background:var(--bg);color:var(--fg);padding-block:56px 72px;scroll-margin-top:60px}
+.floor .in{display:grid;gap:24px}
+.floor .in>*{min-width:0}
+.light{--bg:#ECE9E2;--surface:#FFFFFF;--surface-2:#E0DCD3;--line:#C9C4B8;--fg:#141414;--muted:#6A675F;--accent:#2F6EAD;--accent-ink:#FFFFFF;--ok:#2E7D47;--bad:#B24A3A;--btn-bg:#141414;--btn-fg:#F2F0EC;color-scheme:light}
+.fhead{display:grid;gap:10px}
+.fhead h2{font-size:clamp(44px,11vw,72px)}
+.fhead p{font-size:17px;color:var(--muted);max-width:32em}
+
+/* шапка */
+.top{display:flex;justify-content:flex-end;gap:12px;padding-top:28px}
+.toplink{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.toplink:hover,.toplink:focus-visible{color:var(--accent);border-color:var(--accent);outline:none}
+.hero{padding-block:32px 40px;display:grid;gap:22px}
+.hero>*{min-width:0}
+.hero h1{font-size:clamp(56px,15vw,128px)}
+.hero h1 .hl{display:block}
+.hero h1 .l2{display:block;text-transform:none}
+.hero h1 .l2 .hl{display:inline}
+.lead{font-size:19px;max-width:30em}
+.vid{display:grid;gap:10px;text-decoration:none;background:#ECE9E2;color:#141414;padding:20px 18px}
+.vid .mono{color:#2F6EAD;font-weight:600}
+.vid .mono .min{color:#6A675F;font-weight:500}
+.vid .vt{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(28px,7.5vw,38px);line-height:1.05}
+.vid .vgo{justify-self:start;background:#111111;color:#85B7EB;font-weight:600;font-size:15px;padding:10px 16px;margin-top:4px}
+.vid:hover .vgo,.vid:focus-visible .vgo{color:#F2F0EC}
+.vid:focus-visible{outline:2px solid #85B7EB;outline-offset:3px}
+
+/* навигация */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#111111;border-bottom:1px solid #34373D}
+.nav .in{display:flex;gap:6px;padding-block:10px;overflow-x:auto;scrollbar-width:none}
+.nav .in::-webkit-scrollbar{display:none}
+.nav a{flex:none;font-family:var(--display);font-weight:800;font-size:20px;text-decoration:none;color:#F2F0EC;border:1.5px solid #34373D;height:40px;display:grid;place-items:center;padding:0 14px;text-transform:uppercase}
+.nav a:hover,.nav a:focus-visible{border-color:#85B7EB;color:#85B7EB;outline:none}
+
+/* формула */
+.rule{background:var(--surface);padding:22px 18px;display:grid;gap:16px}
+.rule .rq{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(32px,8.5vw,46px);line-height:1.05}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ab>div{display:grid;gap:6px;align-content:start;border-top:3px solid var(--line);padding-top:10px}
+.ab>div.yes{border-color:var(--accent)}
+.ab b{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:26px;line-height:1.05}
+.ab .yes b{color:var(--accent)}
+.ab span{font-size:15px}
+.ab i{font-style:normal;font-weight:600;font-size:15px;color:var(--muted)}
+
+/* шпаргалка */
+.cheat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cheat>div{display:grid;gap:8px;align-content:start}
+.cheat h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:28px;line-height:1.05;border-bottom:3px solid var(--fg);padding-bottom:8px}
+.cheat .yes h3{color:var(--accent);border-color:var(--accent)}
+.cheat ul{list-style:none;margin:0;padding:0;display:grid}
+.cheat li{padding:8px 0;border-bottom:1px solid var(--line);display:grid;gap:1px}
+.cheat li b{font-weight:600;font-size:17px}
+.cheat li span{font-size:14px;color:var(--muted)}
+.note{font-size:15px;color:var(--muted);max-width:34em}
+.note b{color:var(--fg);font-weight:600}
+.tls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tlc{background:var(--surface);padding:16px 14px;display:grid;gap:8px;align-content:start}
+.tlc.yes .mono{color:var(--accent)}
+.tlc svg{width:100%;height:auto;display:block;overflow:visible}
+.tlc p{font-size:15px;color:var(--muted)}
+.tlc p b{color:var(--fg);font-weight:600}
+.tlc .ax{stroke:var(--line);stroke-width:4}
+.tlc .now{stroke:var(--accent);stroke-width:6}
+.tlc .tn{fill:var(--accent);font-size:26px;font-family:var(--body)}
+.tlc .tm,.tlc .tl1{fill:var(--muted);font-size:26px;font-family:var(--body)}
+.tlc .tl1{fill:var(--fg)}
+.tlc .ta{fill:var(--accent);font-size:28px;font-family:var(--body)}
+.tlc .tg{fill:var(--muted);font-size:26px;font-family:var(--body)}
+.tlc .dt{fill:var(--fg)}
+.tlc .arc{fill:none;stroke:var(--accent);stroke-width:6;stroke-dasharray:100;stroke-dashoffset:0}
+.tlc .arcH{fill:none;stroke:var(--accent);stroke-width:6}
+.tlc .gap{stroke:var(--muted);stroke-width:4;stroke-dasharray:10 10}
+@media (prefers-reduced-motion:no-preference){.tlc .arc{animation:draw 1.4s ease-out .3s both}.tlc .arcH{animation:show .2s linear 1.6s both}@keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}@keyframes show{from{opacity:0}to{opacity:1}}}
+@media (max-width:460px){.cheat,.ab,.tls{grid-template-columns:1fr}}
+
+/* тренажёр */
+.card{background:var(--surface);padding:22px 18px 24px;display:grid;gap:18px}
+.card>*{min-width:0}
+.qtop{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.bar{height:6px;background:var(--surface-2)}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.scene{font-size:16px;color:var(--muted)}
+.qru{font-family:var(--display);font-weight:800;font-size:clamp(32px,8.5vw,46px);line-height:1.08;text-transform:uppercase}
+.opts{display:grid;gap:8px}
+.opt{font-weight:600;font-size:19px;text-align:left;padding:14px 14px;cursor:pointer;border:1.5px solid var(--line);background:transparent;color:var(--fg);line-height:1.3}
+.opt:hover{border-color:var(--fg)}
+.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.opt.right{background:#D3E7D6;border-color:#4E8B5E;color:#163A20}
+.opt.wrong{background:#F1D6D0;border-color:#B5594A;color:#5C1D12}
+.opt[disabled]{cursor:default}
+.fb{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:14px}
+.fbl{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.fb.ok .fbl{color:var(--ok)} .fb.no .fbl{color:var(--bad)}
+.fb p{font-size:16px;line-height:1.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font-weight:600;font-size:15px;padding:10px 16px;cursor:pointer;border:1.5px solid var(--fg);background:transparent;color:var(--fg)}
+.btn.primary{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.say{width:40px;height:40px;flex:none;border:1.5px solid var(--line);background:transparent;color:var(--fg);display:grid;place-items:center;cursor:pointer;padding:0}
+.say:hover,.say:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.say.on{border-color:var(--accent);color:var(--accent)}
+.say svg{width:18px;height:18px}
+.score{font-family:var(--display);font-weight:900;font-size:clamp(64px,18vw,110px);line-height:.9}
+.score span{color:var(--accent)}
+.misses{display:grid;border-top:1px solid var(--line)}
+.misses div{display:grid;gap:1px;padding:10px 0;border-bottom:1px solid var(--line)}
+.misses b{font-weight:600;font-size:17px}
+.misses span{font-size:14px;color:var(--muted)}
+
+/* диалоги */
+.dlg{background:var(--surface);padding:20px 18px;display:grid;gap:14px}
+.dlg>*{min-width:0}
+.line{display:grid;gap:8px}
+.who{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.line .ru{font-size:18px;font-weight:500}
+.line .opts .opt{font-size:17px;padding:11px 12px}
+.line.locked{opacity:.35;pointer-events:none}
+.dlg .fb p{font-size:15px}
+
+/* финал */
+.cta{background:#85B7EB;color:#0D1824;padding-block:56px 64px}
+.cta .in{display:grid;gap:14px}
+.cta h3{font-size:clamp(38px,10vw,56px)}
+.cta p{max-width:32em}
+.cta a{color:inherit;font-weight:600}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+.qs{display:grid;gap:30px}
+.qs-f{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.qs-p{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:21px;line-height:1;background:var(--accent);color:var(--accent-ink);padding:6px 9px 7px}
+.qs-plus{font-family:var(--display);font-weight:900;font-size:22px;color:var(--fg)}
+.qs-h,.qs-r{display:grid;grid-template-columns:1.05fr .9fr 1.6fr;gap:22px}
+.qs-h{font-size:15px;color:var(--fg);padding-bottom:8px}
+.qs-r{border-top:1px solid var(--line);padding:16px 0}
+.qs-hv{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:28px;line-height:1.05;color:var(--accent)}
+.qs-tn{font-size:15px;color:var(--fg);margin-top:4px}
+.qs-fm{font-size:17px;color:var(--fg)}
+.qs-x{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:24px;line-height:1.1;color:var(--fg)}
+.qs-x b{color:var(--accent);font-weight:900}
+.qs-ru{font-size:15px;color:#C9C6BF;margin-top:3px}
+.qs-sp{display:grid;border-top:3px double var(--line);padding-top:6px}
+.qs-s{display:grid;grid-template-columns:1fr 1.6fr;gap:22px;padding:14px 0}
+.qs-sl{display:inline-block;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:17px;line-height:1;background:var(--accent);color:var(--accent-ink);padding:5px 8px 6px}
+.qs-sn{font-size:15px;color:var(--fg);margin-top:6px}
+@media (max-width:560px){
+ .qs-h,.qs-r{grid-template-columns:1fr 1.25fr;column-gap:14px;row-gap:4px}
+ .qs-h>span:nth-child(1)::after{content:" и форма"}
+ .qs-h>span:nth-child(2){display:none}
+ .qs-r>:nth-child(1){grid-column:1;grid-row:1}
+ .qs-r>.qs-fm{grid-column:1;grid-row:2;font-size:15px}
+ .qs-r .qs-fm::before{content:"→ ";color:var(--accent)}
+ .qs-r>:nth-child(3){grid-column:2;grid-row:1/span 2}
+ .qs-hv{font-size:21px}
+ .qs-tn{font-size:13px}
+ .qs-x{font-size:20px}
+ .qs-ru{font-size:14px}
+ .qs-s{grid-template-columns:1fr 1.25fr;gap:14px}
+ .qs-sl{font-size:15px}
+ .qs-sn{font-size:14px}
+}
+.qs{gap:44px}
+.qs-f{flex-wrap:nowrap;align-items:stretch;gap:6px}
+.qs-p{display:flex;align-items:center;text-align:center;justify-content:center}
+.qs-plus{align-self:center}
+br.mb{display:none}
+@media (max-width:560px){br.mb{display:inline}}
+.qs-tb{--plate:#2A2A2A;background:var(--plate);padding:6px 22px 4px}
+.qs-tb .qs-r{border-color:rgba(255,255,255,.14)}
+.qs-sp{border-top:0;padding-top:0}
+.qs-s:first-child{padding-top:0}
+@media (max-width:560px){
+ .qs-p{font-size:min(16px,4vw);padding:6px 6px 7px;line-height:1.05;flex:none}
+ .qs-plus{font-size:14px}
+ .qs-f{gap:4px;justify-content:space-between}
+ .qs,.qs>*{min-width:0}
+ .qs-tb{padding:4px 12px 2px;margin-inline:-6px}
+}
+.dl{justify-self:start;text-decoration:none}
+.opt{font-size:18px}
+</style>
+<div id="app">
+  <div class="in">
+    <div class="top"><a class="mono toplink" href="https://t.me/BezUchebnika" target="_blank" rel="noopener">BezUchebnika ↗</a></div>
+    <header class="hero">
+      <h1 class="d">Тренажёр<span class="l2">по <span class="hl">вопросам</span></span></h1>
+      <p class="lead">Как задавать вопросы на английском: do или is, куда ставить помощника, вопросы внутри фразы и хвостики.</p>
+      <a class="vid" data-video href="#" target="_blank" rel="noopener">
+        <span class="mono">Сначала посмотрите видео <span class="min">· 11 минут</span></span>
+        <span class="vt">Полная схема английских вопросов</span>
+        <span class="vd" style="font-size:15px;line-height:1.5;color:#3A3833">Почему How much is it cost неправильно и как по одной логике собрать любой вопрос.</span>
+        <span class="vgo">Смотреть на YouTube ↗</span>
+      </a>
+    </header>
+  </div>
+
+  <nav class="nav" aria-label="Разделы"><div class="in"><a href="#train">Тренажёр</a><a href="#rule">Схема</a></div></nav>
+
+  <section class="floor light" id="train">
+    <div class="in">
+      <div class="fhead"><h2 class="d">Тренажёр</h2><p>15 ситуаций из поездок. Выберите, как правильно собрать вопрос, и послушайте, как он звучит.</p></div>
+      <div class="card" id="quiz" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="floor" id="rule">
+    <div class="in">
+      <div class="fhead"><h2 class="d">Схема</h2></div>
+      <div class="qs">
+        <div class="qs-f"><span class="qs-p">слово-<br class="mb">вопрос</span><span class="qs-plus">+</span><span class="qs-p">помощник</span><span class="qs-plus">+</span><span class="qs-p">главный<br class="mb"> герой</span><span class="qs-plus">+</span><span class="qs-p">глагол</span></div>
+        <div class="qs-tb"><div class="qs-h"><span>помощник</span><span>форма глагола</span><span>пример</span></div><div class="qs-r"><div><div class="qs-hv">do · does · did</div><div class="qs-tn">Present / Past Simple</div></div><div class="qs-fm">начальная форма</div><div><div class="qs-x">Where <b>do</b> you live?</div><div class="qs-ru">Где вы живёте?</div></div></div><div class="qs-r"><div><div class="qs-hv">am · is · are<br>was · were</div><div class="qs-tn">Continuous и to be</div></div><div class="qs-fm">-ing или без глагола</div><div><div class="qs-x"><b>Are</b> you waiting?</div><div class="qs-ru">Вы ждёте?</div></div></div><div class="qs-r"><div><div class="qs-hv">have · has</div><div class="qs-tn">Present Perfect</div></div><div class="qs-fm">3-я форма</div><div><div class="qs-x"><b>Have</b> you ever been to Spain?</div><div class="qs-ru">Вы когда-нибудь были в Испании?</div></div></div><div class="qs-r"><div><div class="qs-hv">will · can</div><div class="qs-tn">будущее и модальные</div></div><div class="qs-fm">начальная форма</div><div><div class="qs-x"><b>Can</b> I pay by card?</div><div class="qs-ru">Можно оплатить картой?</div></div></div></div>
+        <div class="qs-sp"><div class="qs-s"><div><span class="qs-sl">who / what на месте героя</span><div class="qs-sn">без помощника</div></div><div><div class="qs-x">Who called?</div><div class="qs-ru">Кто звонил?</div></div></div><div class="qs-s"><div><span class="qs-sl">вопрос внутри фразы</span><div class="qs-sn">обычный порядок</div></div><div><div class="qs-x">Can you tell me where the station <b>is</b>?</div><div class="qs-ru">Не подскажете, где вокзал?</div></div></div><div class="qs-s"><div><span class="qs-sl">хвостик «правда?»</span><div class="qs-sn">тот же помощник наоборот</div></div><div><div class="qs-x">It's expensive, <b>isn't</b> it?</div><div class="qs-ru">Дорого, правда?</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="in">
+      <h3 class="d">Бесплатный чекап по временам</h3>
+      <p>Вопросы держатся на помощниках, а помощники на временах. Чекап покажет, где ваше слабое место во временах. Он и другие тренажёры бесплатные, забрать их можно в телеграм-канале BezUchebnika. Там же я публикую приглашения на открытые уроки.</p>
+      <p><a href="https://t.me/BezUchebnika/155" target="_blank" rel="noopener">Как получить чекап и тренажёры ↗</a></p>
+    </div>
+  </section>
+</div>
+
+<script>
+const VIDEO='https://youtu.be/3M1-qJVvCnk';
+const AUDIO = {};
+for(let i=0;i<15;i++) AUDIO['q'+i]='audio/q'+i+'.mp3';
+window.addEventListener('load',()=>{ const k=Object.keys(AUDIO); let i=0; (function n(){ if(i<k.length){ clip(k[i++]); setTimeout(n,60); } })(); });
+const Q = [["Отель, завтрак.", "Завтрак включён?", "Is breakfast included?", ["Does breakfast included?", "Breakfast is included?"], "Никто ничего не делает, это состояние. Значит, to be, и он встаёт вперёд."], ["Улица, вы ловите машину.", "Вы ждёте такси?", "Are you waiting for a taxi?", ["Do you waiting for a taxi?", "Are you wait for a taxi?"], "Действие идёт прямо сейчас: to be плюс -ing. To be выходит вперёд, а -ing остаётся."], ["Вчерашняя экскурсия.", "Было холодно?", "Was it cold?", ["Did it cold?", "It was cold?"], "Это состояние в прошлом, значит, was. По-английски вопрос не делают одной интонацией: помощник встаёт вперёд."], ["Кафе.", "У вас есть меню на английском?", "Do you have a menu in English?", ["Have you a menu in English?", "Are you have a menu in English?"], "Have здесь значит «иметь», это обычное действие. Значит, вопрос открывает do."], ["Отель, бассейн.", "Во сколько закрывается бассейн?", "What time does the pool close?", ["What time does the pool closes?", "What time is the pool close?"], "Бассейн, это «он», значит, does. И does забирает себе s: close без s."], ["Магазин.", "Сколько это стоит?", "How much does it cost?", ["How much is it cost?", "How much does it costs?"], "Cost, это действие, значит, does, а не is. Можно и How much is it?, только не склеивать два вопроса в один."], ["Ресторан, вечер.", "Вам понравился ужин?", "Did you like the dinner?", ["Did you liked the dinner?", "Were you like the dinner?"], "В прошлом помощник did. Он забирает прошедшее время, поэтому like без -ed."], ["Кафе, на кассе.", "Можно оплатить картой?", "Can I pay by card?", ["Do I can pay by card?", "Can I to pay by card?"], "Can уже стоит во фразе, его просто ставим вперёд. После can глагол в начальной форме, без to."], ["Новые знакомые.", "Вы когда-нибудь были в Испании?", "Have you ever been to Spain?", ["Did you ever been to Spain?", "Have you ever be to Spain?"], "Вопрос про опыт: помощник have и третья форма, been."], ["Улица, шум.", "Что случилось?", "What happened?", ["What did happened?", "What is happened?"], "What стоит на месте главного героя, поэтому помощник не нужен. Вопрос строится как обычная фраза."], ["Отель, у входа.", "Кто заказал такси?", "Who ordered the taxi?", ["Who did ordered the taxi?", "Who is ordered the taxi?"], "Who на месте главного героя, помощника нет. Ordered остаётся в прошедшем времени."], ["Улица, спрашиваете дорогу.", "Не подскажете, где вокзал?", "Can you tell me where the station is?", ["Can you tell me where is the station?", "Can you tell me where does the station?"], "Вопрос встроен во фразу Can you tell me. Встроенная часть идёт обычным порядком: the station is."], ["Улица, у музея.", "Вы не знаете, во сколько открывается музей?", "Do you know what time the museum opens?", ["Do you know what time does the museum open?", "Do you know what time the museum open?"], "Во встроенной части порядок обычный, does не нужен. Поэтому opens снова с s."], ["Магазин, смотрите на ценник.", "Дорого, правда?", "It's expensive, isn't it?", ["It's expensive, is it?", "It's expensive, doesn't it?"], "Во фразе is, значит, и в хвостике is, только с обратным знаком: isn't."], ["Вокзал, у кассы.", "Вы не купили билеты, да?", "You didn't buy the tickets, did you?", ["You didn't buy the tickets, didn't you?", "You didn't buy the tickets, were you?"], "Во фразе didn't, значит, в хвостике did, только уже без not."]];
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* озвучка */
+const canSpeak='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+let voice=null;
+function pickVoice(){ if(!canSpeak) return; const vs=speechSynthesis.getVoices();
+  const pref=['Samantha','Google US English','Microsoft Aria','Microsoft Jenny','Alex','Aaron'];
+  voice=pref.map(n=>vs.find(v=>v.name.indexOf(n)===0)).find(Boolean)||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
+if(canSpeak){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+const CLIPS={};
+function clip(id){ if(!CLIPS[id]){ const a=new Audio(AUDIO[id]); a.preload='auto'; CLIPS[id]=a; } return CLIPS[id]; }
+let cur=null;
+function tts(text,btn){ if(!canSpeak) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=.9; if(voice) u.voice=voice;
+  if(btn){ btn.classList.add('on'); u.onend=u.onerror=()=>btn.classList.remove('on'); } speechSynthesis.speak(u); }
+function speak(id,text,btn){
+  if(AUDIO[id]){ try{ if(cur) cur.pause(); cur=clip(id); cur.currentTime=0; if(btn){btn.classList.add('on'); cur.onended=()=>btn.classList.remove('on');}
+    const p=cur.play(); if(p&&p.catch) p.catch(()=>{ if(btn) btn.classList.remove('on'); tts(text,btn); }); }catch(e){ tts(text,btn); } return; }
+  tts(text,btn);
+}
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke-linecap="round"/></svg>';
+
+/* тренажёр */
+let order=[], qi=0, score=0, misses=[];
+function start(list){ order=shuffle(list||Q.map((_,i)=>i)); qi=0; score=0; misses=[]; render(); }
+function render(){
+  const box=document.getElementById('quiz');
+  if(qi>=order.length){
+    const n=order.length;
+    box.innerHTML=`<span class="mono">Результат</span>
+      <div class="score">${score}<span>/${n}</span></div>
+      <p>${score===n?'Без единой ошибки. Схема у вас работает.':score>=n*.8?'Отличный результат. Посмотрите вопросы, где была ошибка.':'Повторите вопросы ниже и пройдите их ещё раз.'}</p>
+      ${misses.length?`<div class="misses">${misses.map(i=>`<div><b>${esc(Q[i][2])}</b><span>${esc(Q[i][1])}</span></div>`).join('')}</div>`:''}
+      <div class="row">${misses.length?'<button class="btn primary" id="rep">Повторить только ошибки</button>':''}<button class="btn${misses.length?'':' primary'}" id="again">Пройти всё заново</button></div>`;
+    const m=misses.slice(); const r=box.querySelector('#rep'); if(r) r.onclick=()=>start(m);
+    box.querySelector('#again').onclick=()=>start(); return;
+  }
+  const i=order[qi], q=Q[i];
+  const opts=shuffle([q[2],...q[3]]);
+  box.innerHTML=`<div class="qtop"><span class="mono">${qi+1} из ${order.length}</span><span class="mono">Верно: ${score}</span></div>
+    <div class="bar"><i style="width:${qi/order.length*100}%"></i></div>
+    <span class="scene">${esc(q[0])}</span>
+    <div class="qru">«${esc(q[1])}»</div>
+    <div class="opts">${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+    <div id="fb"></div>`;
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.o===q[2];
+    if(ok) score++; else misses.push(i);
+    box.querySelectorAll('.opt').forEach(x=>{ x.disabled=true; if(x.dataset.o===q[2]) x.classList.add('right'); else if(x===b) x.classList.add('wrong'); });
+    const fb=document.getElementById('fb'); fb.className='fb '+(ok?'ok':'no');
+    fb.innerHTML=`<span class="fbl">${ok?'Верно':'Не совсем'}</span><p>${esc(q[4])}</p>
+      <div class="row" style="margin-top:6px"><button class="btn primary" id="next">${qi+1<order.length?'Дальше':'Результат'}</button><button class="say" id="sq" aria-label="Послушать">${ICON}</button></div>`;
+    const sq=document.getElementById('sq'); sq.onclick=()=>speak('q'+i,q[2],sq); speak('q'+i,q[2],sq);
+    const nx=document.getElementById('next'); nx.focus({preventScroll:true}); nx.onclick=()=>{qi++; render();};
+  });
+}
+
+
+document.querySelectorAll('[data-video]').forEach(a=>{ if(VIDEO){ a.href=VIDEO; } else { a.addEventListener('click',e=>e.preventDefault()); } });
+start();
+</script>
+
+<script data-goatcounter="https://bezuchebnika.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
